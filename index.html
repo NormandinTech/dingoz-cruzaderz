@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="DingoZ CruZaderZ: a Takistan Sequel PVE DayZ server with a deep trader economy, bunkers, air drops and Doomsday rides.">
-<meta property="og:title" content="DingoZ CruZaderZ">
-<meta property="og:description" content="Takistan Sequel PVE DayZ server. Join the Discord and grab the IP.">
+<meta name="description" content="Project: ECHO: DayZ PvE servers on Takistan Sequel and DeerIsle (Signal Lost story server) with a deep trader economy, bunkers, air drops and endgame gear.">
+<meta property="og:title" content="Project: ECHO">
+<meta property="og:description" content="Two DayZ PvE servers: Takistan Sequel and DeerIsle. Join the Discord and grab the IPs.">
 <meta property="og:image" content="banner.jpg">
 <meta name="theme-color" content="#14110e">
-<title>DingoZ CruZaderZ</title>
+<title>Project: ECHO</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Stencil+One&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&family=Share+Tech+Mono&display=swap">
@@ -24,7 +24,8 @@
   --fire:#f0662a;          /* burning orange */
   --ember:#ffb347;
   --blood:#c4352b;
-  --olive:#9bb24a;         /* MizFitz green */
+  --olive:#9bb24a;
+  --signal:#3fd6cf;        /* Project: ECHO signal teal */
   --display:"Saira Stencil One","Black Ops One",Impact,"Arial Narrow",sans-serif;
   --body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
   --cond:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
@@ -53,7 +54,7 @@ h1,h2,h3{text-wrap:balance;margin:0}
 .hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;padding-block:clamp(40px,7vw,88px)}
 .crest{width:clamp(130px,20vw,200px);aspect-ratio:216/219;max-width:100%;border-radius:22px;box-shadow:0 0 0 2px rgba(255,179,71,.35),0 18px 60px rgba(240,102,42,.35);display:block}
 .hero h1{font-family:var(--display);font-weight:400;font-size:clamp(2.2rem,5.5vw,4rem);line-height:.95;letter-spacing:.01em;color:var(--sand);text-shadow:0 2px 0 #000,0 0 28px rgba(240,102,42,.45)}
-.hero h1 .miz{display:block;color:var(--olive);font-size:.62em;letter-spacing:.06em;margin-top:.12em}
+.hero h1 .miz{display:block;color:var(--signal);text-shadow:0 0 18px rgba(63,214,207,.45);font-size:.62em;letter-spacing:.06em;margin-top:.12em}
 .hero .tag{margin:16px 0 26px;max-width:46ch;color:var(--sand);font-size:1.12rem}
 .hero .tag b{color:var(--ember);font-weight:600}
 .actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
@@ -66,6 +67,8 @@ h1,h2,h3{text-wrap:balance;margin:0}
 .ip code{font-family:var(--mono);font-size:1.02rem;padding:12px 14px;color:var(--sand);user-select:all;white-space:nowrap}
 .ip button{font-family:var(--cond);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.9rem;background:rgba(255,179,71,.14);color:var(--ember);border:0;border-left:1px solid rgba(255,179,71,.35);padding:0 14px;cursor:pointer}
 .ip button:hover{background:rgba(255,179,71,.24)}
+.ips{display:flex;flex-direction:column;gap:8px}
+.ipl{display:flex;align-items:center;padding:0 12px;font-family:var(--cond);font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:.8rem;color:var(--signal);border-right:1px solid rgba(255,179,71,.3);min-width:92px}
 
 /* STAT STRIP */
 .strip{background:rgba(29,25,21,.86);backdrop-filter:blur(3px);border-bottom:1px solid var(--line)}
@@ -161,23 +164,24 @@ footer .brand{font-family:var(--display);color:var(--sand);font-size:1.1rem;lett
 </head>
 <body>
 <header class="hero">
-  <img class="banner" src="banner.jpg" srcset="banner-960.jpg 960w, banner.jpg 1822w" sizes="100vw" alt="DingoZ CruZaderZ banner: a convoy of black armored trucks flying the crowned-helmet flag through a burning mountain valley, with helicopters overhead" width="1822" height="1024">
+  <img class="banner" src="banner.jpg" srcset="banner-960.jpg 960w, banner.jpg 1822w" sizes="100vw" alt="Project: ECHO banner: the Takistan and DeerIsle maps side by side under a teal radar signal" width="1822" height="1024">
   <div class="bannerfade" aria-hidden="true"></div>
   <canvas id="embers" aria-hidden="true"></canvas>
   <div class="wrap">
     <div>
-      <div class="eyebrow">DayZ · Takistan PVE Server</div>
-      <h1>DingoZ <span class="miz">CruZaderZ</span></h1>
-      <p class="tag">A Takistan survival server where the wildlife hunts you back. <b>PVE</b>, a deep trader economy, rare collectibles, and Doomsday rides waiting for anyone who can get them running again.</p>
+      <div class="eyebrow">DayZ · Two PvE Servers · Takistan &amp; DeerIsle</div>
+      <h1>Project: <span class="miz">ECHO</span></h1>
+      <p class="tag">Two survival servers, one community. <b>Takistan Sequel</b>, where the wildlife hunts you back, and <b>Signal Lost</b> on DeerIsle, a story server. Both <b>PvE</b>, with a deep trader economy, rare collectibles and endgame gear to work toward.</p>
       <div class="actions">
-        <a class="btn btn-discord" href="https://discord.gg/pmuc6DyByy" target="_blank" rel="noopener">
+        <a class="btn btn-discord" href="https://discord.gg/Wc5FvmY2d6" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><circle cx="9.5" cy="10.5" r=".9" fill="currentColor"/><circle cx="14.5" cy="10.5" r=".9" fill="currentColor"/></svg>
           Join the Discord
         </a>
-        <a class="btn btn-map" href="https://dingoz-cruzaderz-livemap.vercel.app/" target="_blank" rel="noopener">📍 Live map</a>
-        <div class="ip" role="group" aria-label="Server address">
-          <code id="ipText">5.226.142.84:2302</code>
-          <button type="button" id="copyIp">Copy IP</button>
+        <a class="btn btn-map" href="https://dingoz-cruzaderz-livemap.vercel.app/" target="_blank" rel="noopener">📍 Takistan map</a>
+        <a class="btn btn-map" href="https://dingoz-cruzaderz-livemap.vercel.app/?map=deerisle" target="_blank" rel="noopener">📍 DeerIsle map</a>
+        <div class="ips">
+          <div class="ip" role="group" aria-label="Takistan server address"><span class="ipl">Takistan</span><code>5.226.142.84:2302</code><button type="button" class="copyIp">Copy IP</button></div>
+          <div class="ip" role="group" aria-label="DeerIsle server address"><span class="ipl">DeerIsle</span><code>192.154.227.67:2302</code><button type="button" class="copyIp">Copy IP</button></div>
         </div>
       </div>
     </div>
@@ -186,9 +190,9 @@ footer .brand{font-family:var(--display);color:var(--sand);font-size:1.1rem;lett
 
 <div class="strip">
   <div class="wrap">
-    <div class="stat"><div class="k">Map</div><div class="v">Takistan <em>Sequel</em></div></div>
+    <div class="stat"><div class="k">Maps</div><div class="v">Takistan <em>&amp; DeerIsle</em></div></div>
     <div class="stat"><div class="k">Mode</div><div class="v">PVE</div></div>
-    <div class="stat"><div class="k">Slots</div><div class="v">20 players</div></div>
+    <div class="stat"><div class="k">Slots</div><div class="v">20 · 30 players</div></div>
     <div class="stat"><div class="k">Traders</div><div class="v">18 posts</div></div>
     <div class="stat"><div class="k">Game version</div><div class="v">DayZ 1.30</div></div>
   </div>
@@ -252,6 +256,46 @@ footer .brand{font-family:var(--display);color:var(--sand);font-size:1.1rem;lett
     </div>
   </section>
 
+  <section class="band" id="deerisle">
+    <div class="wrap">
+      <div class="head">
+        <div class="eyebrow">Server two · DeerIsle</div>
+        <h2>Signal Lost: the DeerIsle story server</h2>
+        <p>A 16 km island with its own story to uncover. 30 slots, PvE, and an economy built so a dedicated player reaches the endgame in about a month.</p>
+      </div>
+      <div class="intel">
+        <article class="card">
+          <div class="code">STORY // MYSTERY</div>
+          <h3>Uncover the island</h3>
+          <ul>
+            <li>A quest chain that leads you across the island to its endgame sites</li>
+            <li>Plague doctors at the altars and a boss at the temple</li>
+            <li>Diving, shipwrecks and sharks off the coast</li>
+          </ul>
+        </article>
+        <article class="card">
+          <div class="code">ECONOMY // TRADE</div>
+          <h3>Three hub markets</h3>
+          <ul>
+            <li>Dingos Dive, Waldoboro and Portland carry the main traders</li>
+            <li>Specialist traders elsewhere, from hunting and fishing to the Black Market</li>
+            <li>Vehicles, boats and helicopters are bought from traders, not found</li>
+          </ul>
+        </article>
+        <article class="card">
+          <div class="code">ENDGAME // GOALS</div>
+          <h3>Something to work toward</h3>
+          <ul>
+            <li>Hourly air drops with high-end loot</li>
+            <li>Helicopters, top cars and the Syndicate barge</li>
+            <li>Meru weapons and armor in the island's most dangerous sites</li>
+          </ul>
+        </article>
+      </div>
+      <a class="imaplink" href="https://dingoz-cruzaderz-livemap.vercel.app/?map=deerisle" target="_blank" rel="noopener">📍 Open the DeerIsle map ↗</a>
+    </div>
+  </section>
+
   <section class="band mapband" id="map">
     <div class="wrap">
       <div class="head">
@@ -292,7 +336,8 @@ footer .brand{font-family:var(--display);color:var(--sand);font-size:1.1rem;lett
           <div id="view-tiers" role="tabpanel" aria-labelledby="tab-tiers" hidden>
             <img class="tiermap" src="tier-map.jpg" alt="Takistan Sequel loot tier map: Tier 1 and the spawn zone in the south, Tier 2 across the middle, Tier 3 in the north, with the bunker run marked in the north-west" width="1280" height="1280" loading="lazy">
           </div>
-          <a class="imaplink livelink" href="https://dingoz-cruzaderz-livemap.vercel.app/" target="_blank" rel="noopener">📍 Open the DingoZ live map ↗</a>
+          <a class="imaplink livelink" href="https://dingoz-cruzaderz-livemap.vercel.app/" target="_blank" rel="noopener">📍 Open the Project: ECHO live map ↗</a>
+          <a class="imaplink" href="https://dingoz-cruzaderz-livemap.vercel.app/?map=deerisle" target="_blank" rel="noopener">📍 Open the DeerIsle map ↗</a>
           <p class="livenote">Your position in real time, road routes and turn directions. Sign in with Steam; only you can see your dot.</p>
         </div>
         <div class="legend">
@@ -328,17 +373,17 @@ footer .brand{font-family:var(--display);color:var(--sand);font-size:1.1rem;lett
         </div>
         <ol class="steps">
           <li><div><b>Open the DayZ launcher</b><p>Use the official launcher or DZSA Launcher, whichever you normally play with.</p></div></li>
-          <li><div><b>Find the server</b><p>Search for "CruZaderZ" or use direct connect with 5.226.142.84 and port 2302.</p></div></li>
+          <li><div><b>Find the server</b><p>Search for "Project: ECHO" or "Project_ECHO", or use direct connect: Takistan is 5.226.142.84 port 2302, DeerIsle is 192.154.227.67 port 2302.</p></div></li>
           <li><div><b>Let the mods download</b><p>The server runs a large mod pack with vehicles, animals, weapons and more. The first download takes a while, so start it before you want to play.</p></div></li>
           <li><div><b>Check in on Discord</b><p>Server rules, announcements, wipe news and help all live on the Discord.</p></div></li>
         </ol>
       </div>
       <aside class="call">
         <div class="eyebrow">Squad up</div>
-        <h3>Join the CruZaderZ on Discord</h3>
+        <h3>Join Project: ECHO on Discord</h3>
         <p>Find a group, report bugs, catch event announcements and get help from the admins.</p>
-        <div><a class="btn btn-discord" href="https://discord.gg/pmuc6DyByy" target="_blank" rel="noopener">Open Discord invite</a></div>
-        <p class="small">Invite link: <span class="invite">discord.gg/pmuc6DyByy</span></p>
+        <div><a class="btn btn-discord" href="https://discord.gg/Wc5FvmY2d6" target="_blank" rel="noopener">Open Discord invite</a></div>
+        <p class="small">Invite link: <span class="invite">discord.gg/Wc5FvmY2d6</span></p>
       </aside>
     </div>
   </section>
@@ -346,8 +391,8 @@ footer .brand{font-family:var(--display);color:var(--sand);font-size:1.1rem;lett
 
 <footer>
   <div class="wrap">
-    <div class="brand">DingoZ CruZaderZ</div>
-    <div>Takistan Sequel PVE · 5.226.142.84:2302 · <a href="https://discord.gg/pmuc6DyByy" target="_blank" rel="noopener">Discord</a></div>
+    <div class="brand">Project: ECHO</div>
+    <div>Takistan Sequel PvE · 5.226.142.84:2302 · DeerIsle Signal Lost PvE · 192.154.227.67:2302 · <a href="https://discord.gg/Wc5FvmY2d6" target="_blank" rel="noopener">Discord</a></div>
   </div>
 </footer>
 
@@ -356,14 +401,16 @@ footer .brand{font-family:var(--display);color:var(--sand);font-size:1.1rem;lett
 <script>
 (function(){
   // Copy server IP
-  var btn=document.getElementById('copyIp'), code=document.getElementById('ipText'), toast=document.getElementById('toast'), t;
+  var toast=document.getElementById('toast'), t;
   function show(msg){ toast.textContent=msg; toast.hidden=false; clearTimeout(t); t=setTimeout(function(){toast.hidden=true},1800); }
-  function selectText(){ var r=document.createRange(); r.selectNodeContents(code); var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }
-  btn.addEventListener('click',function(){
-    var ip=code.textContent.trim();
-    try{
-      navigator.clipboard.writeText(ip).then(function(){ show('IP copied'); },function(){ selectText(); show('Press Ctrl+C to copy'); });
-    }catch(e){ selectText(); show('Press Ctrl+C to copy'); }
+  Array.prototype.forEach.call(document.querySelectorAll('.copyIp'),function(btn){
+    var code=btn.parentNode.querySelector('code');
+    function selectText(){ var r=document.createRange(); r.selectNodeContents(code); var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+    btn.addEventListener('click',function(){
+      var ip=code.textContent.trim();
+      try{ navigator.clipboard.writeText(ip).then(function(){ show('IP copied'); },function(){ selectText(); show('Press Ctrl+C to copy'); }); }
+      catch(e){ selectText(); show('Press Ctrl+C to copy'); }
+    });
   });
 
   // Drifting embers over the hero

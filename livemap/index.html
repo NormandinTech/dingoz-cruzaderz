@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>DingoZ Live Map</title>
-<meta name="description" content="Live Takistan map for the DingoZ CruZaderZ DayZ server: sign in with Steam to see where you are and plot a route along the roads.">
+<title>Project: ECHO Live Map</title>
+<meta name="description" content="Interactive maps for the Project: ECHO DayZ servers (Takistan and DeerIsle): sign in with Steam to see where you are and plot a route.">
 <meta name="theme-color" content="#14110e">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,6 +26,9 @@ header{display:flex;align-items:center;gap:12px;padding:10px max(14px,env(safe-a
 header h1{margin:0;font-family:var(--display);font-weight:400;font-size:1.35rem;letter-spacing:.02em;line-height:1}
 header h1 span{color:var(--olive)}
 header .grow{flex:1}
+.mapsel select{font-family:var(--cond);font-weight:700;font-size:.95rem;letter-spacing:.06em;text-transform:uppercase;background:var(--panel-2);color:var(--sand);border:1px solid var(--line);border-radius:6px;padding:6px 10px;cursor:pointer}
+.mapsel select:hover{border-color:var(--ember)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--cond);font-weight:700;font-size:.95rem;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;border-radius:6px;padding:9px 13px;border:1px solid var(--line);background:var(--panel-2);color:var(--sand);cursor:pointer;white-space:nowrap}
 .btn:hover{border-color:var(--ember)}
 .btn-steam{background:#1b2838;border-color:#3d5a78;color:#dbe7f3}
@@ -95,7 +98,8 @@ ol.dirs li:last-child{border-bottom:0}
 </head>
 <body>
 <header>
-  <h1>DingoZ <span>Live Map</span></h1>
+  <h1>Project: ECHO <span>Live Map</span></h1>
+  <label class="mapsel"><span class="sr">Map</span><select id="mapSel"><option value="takistan">Takistan</option><option value="deerisle">DeerIsle</option></select></label>
   <div class="status" id="feed"><span class="dot" id="feedDot"></span><span id="feedTxt">Checking server…</span></div>
   <div class="grow"></div>
   <span id="auth"></span>
@@ -144,7 +148,16 @@ ol.dirs li:last-child{border-bottom:0}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 (async function(){
-const SIZE=12800;
+const MAPS={
+  takistan:{size:12800,image:'takistan-map.jpg',towns:'towns.json',roads:'roads.json',live:true},
+  deerisle:{size:16384,image:'deerisle-map.jpg',towns:'deerisle-towns.json',roads:null,live:false}
+};
+const qs0=new URLSearchParams(location.search);
+const MAPKEY=MAPS[qs0.get('map')]?qs0.get('map'):'takistan';
+const CFG=MAPS[MAPKEY];
+const SIZE=CFG.size;
+document.getElementById('mapSel').value=MAPKEY;
+document.getElementById('mapSel').onchange=e=>{const u=new URL(location.href);u.searchParams.set('map',e.target.value);location.href=u.toString();};
 const $=id=>document.getElementById(id);
 const toast=(m,ms=3200)=>{const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),ms);};
 const ll=(x,z)=>L.latLng(z,x);
@@ -154,17 +167,17 @@ const fmtT=s=>s<60?'<1 min':Math.round(s/60)+' min';
 
 // ---------- map ----------
 const map=L.map('map',{crs:L.CRS.Simple,minZoom:-4,maxZoom:1.5,zoomSnap:.25,zoomDelta:.5,attributionControl:false,maxBounds:[[-1500,-1500],[SIZE+1500,SIZE+1500]]});
-const MAPB=[[0,0],[SIZE,SIZE]]; // Takistan Sequel in-game map, full 12.8 km square
-L.imageOverlay('takistan-map.jpg',MAPB).addTo(map);
+const MAPB=[[0,0],[SIZE,SIZE]]; // full in-game map square
+L.imageOverlay(CFG.image,MAPB).addTo(map);
 map.fitBounds(MAPB);
 map.on('mousemove',e=>{$('coords').textContent='X '+Math.round(e.latlng.lng)+'  Z '+Math.round(e.latlng.lat)+'  ·  grid '+grid(e.latlng.lng,e.latlng.lat);});
 
-const [roads,towns]=await Promise.all([fetch('roads.json').then(r=>r.json()),fetch('towns.json').then(r=>r.json())]);
+const [roads,towns]=await Promise.all([CFG.roads?fetch(CFG.roads).then(r=>r.json()):Promise.resolve({nodes:[],edges:[]}),fetch(CFG.towns).then(r=>r.json())]);
 
 const townLayer=L.layerGroup().addTo(map);
 for(const [n,x,z,kind] of towns){ L.marker(ll(x,z),{interactive:false,icon:L.divIcon({className:'town '+kind,html:n,iconSize:null,iconAnchor:[0,8]})}).addTo(townLayer); }
 const nearestTown=(x,z,max)=>{let b=null,bd=max;for(const t of towns){const d=Math.hypot(t[1]-x,t[2]-z);if(d<bd){bd=d;b=t;}}return b;};
-const POIS=[
+const POIS=MAPKEY!=='takistan'?[]:[
   ['Dingos Dive (main trader)',6605,6995,'trader'],['Drug Hideout',6612,4573,'trader'],['Hunting Post',6325,4782,'trader'],
   ['Black Market',3908,9351,'bm'],['Collectables & Highend Trader',1828,7596,'trader'],
   ['North Airfield bunker',5840,11302,'bunker'],['Underground Dam bunker',1373,8775,'bunker'],['East underground lab',10325,8215,'bunker'],
@@ -186,7 +199,7 @@ for(const e of roads.edges) L.polyline(e.pts.map(p=>ll(p[0],p[1])),{color:e.majo
 $('roadsBtn').onclick=()=>{const on=$('roadsBtn').getAttribute('aria-pressed')!=='true';$('roadsBtn').setAttribute('aria-pressed',on);on?roadLayer.addTo(map):roadLayer.remove();};
 
 // ---------- live events ----------
-const BUNKER_GAS=[['Toxic: Underground Dam bunker',1320,8750,120],['Toxic: North Airfield bunker',5830,11310,90],['Toxic: East underground lab',10325,8215,60],['Toxic zone: high-tier loot',6004,11790,72],['Toxic zone: top-tier loot',11600,10835,78]];
+const BUNKER_GAS=MAPKEY!=='takistan'?[]:[['Toxic: Underground Dam bunker',1320,8750,120],['Toxic: North Airfield bunker',5830,11310,90],['Toxic: East underground lab',10325,8215,60],['Toxic zone: high-tier loot',6004,11790,72],['Toxic zone: top-tier loot',11600,10835,78]];
 const evLayer=L.layerGroup().addTo(map); let evOn=true, evData=null;
 const ring=(x,z,r,o)=>L.circle(ll(x,z),Object.assign({radius:r,interactive:true},o));
 function drawEvents(){
@@ -244,6 +257,7 @@ function slice(e,fromAlong,toAlong){ // polyline between two distances along edg
 }
 const OFF=3.5; // off-road cost multiplier (slower, rougher)
 function route(A,B){ // A,B: [x,z]
+  if(!roads.edges.length) return segLen(A,B)<15?[]:[{type:'off',pts:[A,B]}];
   const sa=snap(A[0],A[1]), sb=snap(B[0],B[1]);
   const direct=segLen(A,B);
   // virtual nodes: N = start, N+1 = end
@@ -413,11 +427,20 @@ async function health(){
   }catch{$('feedDot').className='dot';$('feedTxt').textContent='Status unavailable';}
 }
 const qs=new URLSearchParams(location.search);
-if(qs.get('login')==='ok'){toast('Signed in through Steam');history.replaceState(null,'','/');}
-if(qs.get('login')==='failed'){toast('Steam sign-in did not complete');history.replaceState(null,'','/');}
+if(qs.get('login')==='ok'){toast('Signed in through Steam');history.replaceState(null,'',location.pathname+(MAPKEY!=='takistan'?'?map='+MAPKEY:''));}
+if(qs.get('login')==='failed'){toast('Steam sign-in did not complete');history.replaceState(null,'',location.pathname+(MAPKEY!=='takistan'?'?map='+MAPKEY:''));}
+if(!CFG.live){
+  if(!roads.edges.length) $('roadsBtn').style.display='none';
+  $('meCard').innerHTML='<span class="empty">Live position is on the Takistan map for now. DeerIsle live tracking is coming.</span>';
+  $('evCard').innerHTML='<span class="empty">Live events are on the Takistan map for now.</span>';
+  for(const id of ['followBtn','centerBtn','evBtn']) $(id).style.display='none';
+  $('feedDot').className='dot';$('feedTxt').textContent='DeerIsle map · routes are straight lines';
+  update();
+} else {
 update(); poll().then(pollEvents); health();
 setInterval(()=>{ if(!document.hidden) poll(); },7000);
 setInterval(()=>{ if(!document.hidden) health(); },30000);
+}
 setInterval(()=>{ if(!document.hidden) pollEvents(); },30000);
 window.__dz={route,snap,roads,map,addWp,setMe}; // for testing
 })();
